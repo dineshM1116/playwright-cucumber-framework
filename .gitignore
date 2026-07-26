@@ -1,0 +1,18 @@
+# Environment files
+.env
+
+# Dependencies & Build output
+node_modules/
+dist/
+
+# Test reports and execution artifacts
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+screenshots/
+videos/
+reports/
+
+# OS specific files
+.DS_Store

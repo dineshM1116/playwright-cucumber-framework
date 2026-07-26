@@ -1,0 +1,63 @@
+{
+  "name": "playwright-bdd-pom-framework",
+  "version": "1.0.0",
+  "description": "Production-ready Playwright + Cucumber BDD + Page Object Model TypeScript framework with Allure reporting & Dotenv configuration",
+  "main": "index.js",
+  "scripts": {
+    "test": "cross-env NODE_OPTIONS=--no-deprecation cucumber-js",
+    "test:parallel": "cross-env NODE_OPTIONS=--no-deprecation cucumber-js --parallel 2",
+    "test:tags": "cross-env NODE_OPTIONS=--no-deprecation cucumber-js --tags",
+    "allure:clear": "rimraf allure-results allure-report screenshots videos",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "test:allure": "npm run allure:clear && npm test || npm run allure:generate",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "typescript",
+    "page-object-model",
+    "allure-reporting",
+    "dotenv"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^0.2.0",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "allure-commandline": "^2.29.0",
+    "allure-cucumberjs": "^3.0.0-beta.7",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "rimraf": "^5.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,feature}": [
+      "prettier --write"
+    ]
+  }
+}
